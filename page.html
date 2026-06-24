@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahima's Kitchen — Authentic Tamil Nadu Cuisine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0a07;
+      --surface: #160f09;
+      --surface2: #1e1510;
+      --amber: #e8940a;
+      --gold: #f5c842;
+      --cream: #f5ede0;
+      --red: #c0392b;
+      --text: #f5ede0;
+      --muted: #9a8878;
+      --border: rgba(232,148,10,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 2px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 6vw;
+      background: rgba(14,10,7,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; font-style: italic;
+      color: var(--gold); letter-spacing: 1px;
+    }
+    .logo span { color: var(--amber); font-style: normal; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-reserve {
+      background: transparent; border: 1px solid var(--amber);
+      color: var(--amber); padding: 0.6rem 1.6rem; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: var(--amber); color: #000; }
+
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 7rem 6vw 4rem; position: relative; overflow: hidden;
+    }
+    .hero-bg-texture {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 50%, rgba(232,148,10,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(192,57,43,0.06) 0%, transparent 60%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: repeating-linear-gradient(45deg, var(--amber) 0, var(--amber) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-deco-text {
+      position: absolute; font-family: 'Playfair Display', serif;
+      font-size: 28vw; font-weight: 900; color: transparent;
+      -webkit-text-stroke: 1px rgba(232,148,10,0.05);
+      top: 50%; right: -5vw; transform: translateY(-50%);
+      pointer-events: none; user-select: none; line-height: 1;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .eyebrow-line { width: 40px; height: 1px; background: var(--amber); }
+    .eyebrow-text { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); font-weight: 500; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 900; line-height: 1.0; letter-spacing: -1px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--amber); display: block; }
+    .hero-desc {
+      margin-top: 1.8rem; font-size: 1.05rem; color: var(--muted);
+      max-width: 480px; line-height: 1.8; font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      margin-top: 2.8rem; display: flex; gap: 1.2rem; align-items: center;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-book {
+      background: var(--amber); color: #000; padding: 1rem 2.5rem; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s; box-shadow: 0 8px 30px rgba(232,148,10,0.3);
+    }
+    .btn-book:hover { background: var(--gold); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(232,148,10,0.4); }
+    .btn-menu {
+      display: flex; align-items: center; gap: 0.7rem;
+      color: var(--cream); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 1px; transition: color 0.2s;
+    }
+    .btn-menu:hover { color: var(--amber); }
+    .play-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(245,237,224,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; transition: all 0.3s;
+    }
+    .btn-menu:hover .play-icon { border-color: var(--amber); background: rgba(232,148,10,0.1); }
+    .hero-badges { display: flex; gap: 2rem; margin-top: 4rem; animation: fadeUp 0.7s 0.4s ease both; }
+    .badge { text-align: center; }
+    .badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+    .badge-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+    .food-float {
+      position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+      z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+    .food-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; width: 170px; transition: transform 0.3s;
+    }
+    .food-card:hover { transform: translateY(-6px); }
+    .food-card:nth-child(2) { margin-top: 2rem; }
+    .food-card:nth-child(4) { margin-top: 2rem; }
+    .food-img { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--surface2); }
+    .food-info { padding: 0.8rem; }
+    .food-name { font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; }
+    .food-price { font-size: 0.75rem; color: var(--amber); font-weight: 500; }
+
+    #about {
+      padding: 7rem 6vw; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center; background: var(--surface);
+    }
+    .about-visual { position: relative; }
+    .about-main-img {
+      width: 100%; aspect-ratio: 4/5; background: var(--surface2); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; font-size: 8rem;
+      border: 1px solid var(--border); overflow: hidden; position: relative;
+    }
+    .about-main-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(14,10,7,0.8));
+    }
+    .about-accent-card {
+      position: absolute; bottom: -2rem; right: -2rem;
+      background: var(--amber); color: #000; padding: 1.5rem; border-radius: 4px;
+      text-align: center; box-shadow: 0 10px 40px rgba(232,148,10,0.3);
+    }
+    .accent-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; line-height: 1; }
+    .accent-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+    .about-text .tag {
+      font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--amber); display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+    }
+    .about-text .tag::before { content: ''; width: 30px; height: 1px; background: var(--amber); }
+    h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    h2 em { font-style: italic; color: var(--amber); }
+    .about-text p { color: var(--muted); line-height: 1.9; font-size: 0.97rem; font-weight: 300; margin-bottom: 1rem; }
+    .chef-sig {
+      margin-top: 2rem; display: flex; align-items: center; gap: 1rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    .chef-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--surface2); border: 2px solid var(--amber);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .chef-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+    .chef-title { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    #menu { padding: 7rem 6vw; }
+    .section-head { text-align: center; margin-bottom: 4rem; }
+    .section-head .tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; display: block; }
+    .menu-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .tab {
+      padding: 0.6rem 1.8rem; border-radius: 100px; font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 1px; cursor: pointer; transition: all 0.2s;
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      font-family: 'Jost', sans-serif;
+    }
+    .tab.active, .tab:hover { background: var(--amber); color: #000; border-color: var(--amber); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .menu-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; transition: all 0.35s; cursor: pointer;
+    }
+    .menu-item:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); border-color: var(--amber); }
+    .menu-item-img {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; background: var(--surface2); position: relative; overflow: hidden; transition: transform 0.4s;
+    }
+    .menu-item:hover .menu-item-img { transform: scale(1.05); }
+    .menu-item-img .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(22,15,9,0.9)); }
+    .menu-item-body { padding: 1.4rem; }
+    .menu-cat { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 0.4rem; }
+    .menu-item-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .menu-item-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+    .menu-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); }
+    .add-btn {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: #000;
+      border: none; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: all 0.2s; font-family: 'Jost', sans-serif;
+    }
+    .add-btn:hover { background: var(--gold); transform: scale(1.1); }
+
+    #experience { padding: 7rem 6vw; background: var(--surface); }
+    .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .exp-card {
+      padding: 2.2rem 1.8rem; border: 1px solid var(--border); border-radius: 4px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-card:hover { border-color: rgba(232,148,10,0.4); transform: translateY(-4px); }
+    .exp-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .exp-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .exp-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    #testimonials { padding: 7rem 6vw; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .testi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem; transition: all 0.3s; position: relative;
+    }
+    .testi-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+    .quote-mark { font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--amber); line-height: 0.5; opacity: 0.3; margin-bottom: 1rem; }
+    .testi-text { font-size: 0.92rem; color: var(--muted); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+    .stars { color: var(--gold); letter-spacing: 3px; font-size: 0.85rem; margin-bottom: 1rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .t-avatar {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--amber);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: var(--surface2);
+    }
+    .t-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; }
+    .t-loc { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+
+    #reservation {
+      padding: 7rem 6vw; background: var(--surface);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .res-left h2 { margin-bottom: 1rem; }
+    .res-left p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .res-info { display: flex; flex-direction: column; gap: 1rem; }
+    .res-info-item {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    }
+    .res-icon { font-size: 1.3rem; }
+    .res-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .res-value { font-size: 0.9rem; font-weight: 500; }
+    .res-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    input, select, textarea {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+      padding: 0.85rem 1rem; color: var(--text); font-family: 'Jost', sans-serif;
+      font-size: 0.92rem; transition: border-color 0.2s; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+    select option { background: var(--bg); }
+    textarea { min-height: 100px; resize: vertical; }
+    .submit-btn {
+      background: var(--amber); color: #000; padding: 1rem; border: none; border-radius: 4px;
+      font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+    }
+    .submit-btn:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,148,10,0.35); }
+
+    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 4rem 6vw 2rem; }
+    .footer-top { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand p { color: var(--muted); font-size: 0.87rem; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+    .footer-col h4 { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cream); margin-bottom: 1.4rem; font-weight: 600; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--amber); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+    .footer-socials { display: flex; gap: 0.8rem; }
+    .soc {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; text-decoration: none; color: var(--muted); transition: all 0.2s;
+    }
+    .soc:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      #about, #reservation { grid-template-columns: 1fr; }
+      .menu-grid, .exp-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+      .food-float { display: none; }
+      nav .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid, .exp-grid, .testi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Mahima's Kitchen</div>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <a href="#reservation" class="nav-reserve">Reserve a Table</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-texture"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-deco-text">🍽</div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Authentic Tamil Cuisine · Est. 2018</span>
+      </div>
+      <h1>WHERE EVERY<br/>BITE TELLS<br/><em>A Story</em></h1>
+      <p class="hero-desc">A warm culinary journey through the rich traditions of Tamil Nadu — from crispy dosas and bold Chettinad curries to soul-soothing sambar and sweet payasam, crafted with love.</p>
+      <div class="hero-actions">
+        <a href="#reservation" class="btn-book">Reserve Your Table</a>
+        <a href="#menu" class="btn-menu">
+          <div class="play-icon">▶</div>
+          Explore Menu
+        </a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-num">12+</div><div class="badge-label">Years of Excellence</div></div>
+        <div class="badge"><div class="badge-num">4.9★</div><div class="badge-label">Guest Rating</div></div>
+        <div class="badge"><div class="badge-num">80+</div><div class="badge-label">Signature Dishes</div></div>
+      </div>
+    </div>
+    <div class="food-float">
+      <div class="food-card">
+        <div class="food-img">🍛</div>
+        <div class="food-info"><div class="food-name">Chettinad Chicken</div><div class="food-price">₹320</div></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img">🥘</div>
+        <div class="food-info"><div class="food-name">Sambar Rice</div><div class="food-price">₹120</div></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img">🫓</div>
+        <div class="food-info"><div class="food-name">Crispy Dosa</div><div class="food-price">₹80</div></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img">🍮</div>
+        <div class="food-info"><div class="food-name">Pal Payasam</div><div class="food-price">₹90</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-main-img">🍳</div>
+      <div class="about-accent-card">
+        <div class="accent-num">15</div>
+        <div class="accent-label">Awards Won</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="tag">Our Story</div>
+      <h2>Passion On<br/>Every <em>Plate</em></h2>
+      <p>At Mahima's Kitchen, we believe dining is more than a meal — it's a memory of home. Our kitchen celebrates the rich, bold flavours of Tamil Nadu, from the fiery depth of Chettinad spices to the comforting warmth of a steaming sambar sadam.</p>
+      <p>Every recipe is rooted in tradition, passed down through generations. We use stone-ground masalas, hand-picked curry leaves, and slow-cooking methods that honour the soul of Tamil cuisine — making every bite a journey back home.</p>
+      <div class="chef-sig">
+        <div class="chef-avatar">👨‍🍳</div>
+        <div>
+          <div class="chef-name">Chef Mahima Devi</div>
+          <div class="chef-title">Head Chef & Founder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-head reveal">
+      <span class="tag">Our Menu</span>
+      <h2>Crafted With <em>Love</em></h2>
+      <p style="color:var(--muted);margin-top:0.8rem;font-size:0.97rem;">Seasonal ingredients. Bold flavours. Unforgettable dishes.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab active" onclick="filterMenu(this,'all')">All</button>
+      <button class="tab" onclick="filterMenu(this,'starter')">Starters</button>
+      <button class="tab" onclick="filterMenu(this,'main')">Mains</button>
+      <button class="tab" onclick="filterMenu(this,'dessert')">Desserts</button>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item reveal" data-cat="starter">
+        <div class="menu-item-img">🥣<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Starter</div>
+          <h3>Medu Vada</h3>
+          <p>Crispy urad dal fritters served hot with fresh coconut chutney and tangy sambar.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹60</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="starter">
+        <div class="menu-item-img">🫓<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Starter</div>
+          <h3>Masala Dosa</h3>
+          <p>Golden crispy dosa filled with spiced potato masala, served with coconut chutney and sambar.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹80</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="main">
+        <div class="menu-item-img">🍛<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Main Course</div>
+          <h3>Chettinad Chicken Curry</h3>
+          <p>Authentic Chettinad spice blend, slow-cooked chicken, kalpasi, marathi mokku — bold and aromatic.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹320</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="main">
+        <div class="menu-item-img">🥘<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Main Course</div>
+          <h3>Sambar Sadam</h3>
+          <p>Comforting toor dal sambar with drumstick and pearl onions, served over steaming white rice.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹120</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="dessert">
+        <div class="menu-item-img">🍮<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Dessert</div>
+          <h3>Pal Payasam</h3>
+          <p>Slow-cooked milk kheer with vermicelli, cardamom, saffron, cashews, and golden raisins.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹90</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="dessert">
+        <div class="menu-item-img">🟤<div class="overlay"></div></div>
+        <div class="menu-item-body">
+          <div class="menu-cat">Dessert</div>
+          <h3>Sakkarai Pongal</h3>
+          <p>Sweet jaggery rice with moong dal, ghee, cardamom, and roasted cashews — a festive classic.</p>
+          <div class="menu-footer">
+            <div class="menu-price">₹100</div>
+            <button class="add-btn" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head reveal">
+      <span class="tag">The Experience</span>
+      <h2>More Than Just <em>Food</em></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">🕯️</div>
+        <h3>Warm Ambiance</h3>
+        <p>Cozy tables, soft Carnatic music, and an atmosphere that feels just like home.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🌿</div>
+        <h3>Farm Fresh Ingredients</h3>
+        <p>All vegetables and spices sourced fresh daily from local Tamil Nadu farmers and markets.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">👨‍🍳</div>
+        <h3>Traditional Recipes</h3>
+        <p>Every dish follows age-old family recipes passed down through generations of Tamil cooks.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🍃</div>
+        <h3>Banana Leaf Dining</h3>
+        <p>Enjoy our special Sunday feast served on fresh banana leaves — the authentic Tamil way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-head reveal">
+      <span class="tag">Guest Reviews</span>
+      <h2>Words From Our <em>Guests</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The Chettinad Chicken was absolutely incredible — the spices were bold and authentic. Felt just like Paati's cooking. Best Tamil food I've had outside my own home!</p>
+        <div class="testi-author">
+          <div class="t-avatar">👩</div>
+          <div>
+            <div class="t-name">Elakkeya</div>
+            <div class="t-loc">Tiruppur · Regular Guest</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Came for a family lunch and the Sambar Sadam and Medu Vada took me straight back to my childhood. The portions are generous and the flavours are 100% authentic.</p>
+        <div class="testi-author">
+          <div class="t-avatar">👩</div>
+          <div>
+            <div class="t-name">Makitha</div>
+            <div class="t-loc">Coimbatore · Family Lunch</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Mahima's Kitchen is the real deal — traditional Tamil recipes cooked with so much love and care. The Pal Payasam for dessert was heavenly. Highly recommend to everyone!</p>
+        <div class="testi-author">
+          <div class="t-avatar">👩</div>
+          <div>
+            <div class="t-name">Kavitha</div>
+            <div class="t-loc">Chennai · Food Lover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation">
+    <div class="res-left reveal">
+      <div class="tag" style="font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;">
+        <span style="width:30px;height:1px;background:var(--amber);display:block;"></span>
+        Reserve
+      </div>
+      <h2>Book Your <em>Table</em></h2>
+      <p>Whether it's a quiet lunch for two or a grand family feast, we'll make it unforgettable. Reserve your table today.</p>
+      <div class="res-info">
+        <div class="res-info-item">
+          <div class="res-icon">🕐</div>
+          <div>
+            <div class="res-label">Opening Hours</div>
+            <div class="res-value">Mon–Thu & Sat–Sun · 10:00 AM – 10:00 PM</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">🚫</div>
+          <div>
+            <div class="res-label">Closed On</div>
+            <div class="res-value">Every Friday</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">📍</div>
+          <div>
+            <div class="res-label">Location</div>
+            <div class="res-value">12, Race Course Road, Coimbatore</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">📞</div>
+          <div>
+            <div class="res-label">Phone</div>
+            <div class="res-value">+91 98765 43210</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="res-form reveal" onsubmit="handleReservation(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Your Name" required/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Last Name" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="res-date">Date</label>
+          <input type="date" id="res-date" required/>
+        </div>
+        <div class="form-group">
+          <label for="res-time">Time</label>
+          <select id="res-time">
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>06:00 PM</option>
+            <option>07:00 PM</option>
+            <option>08:00 PM</option>
+            <option>09:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option>Regular Dining</option>
+            <option>Family Lunch</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Festival Feast</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notes">Special Requests</label>
+        <textarea id="notes" placeholder="Dietary requirements, allergies, special arrangements..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Confirm Reservation</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Mahima's Kitchen</div>
+        <p>Authentic Tamil Nadu home-style cooking where every dish carries the warmth of tradition, culture, and love.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#">Directions</a></li>
+          <li><a href="#">Parking</a></li>
+          <li><a href="#">Private Events</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Zomato</a></li>
+          <li><a href="#">Swiggy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Mahima's Kitchen. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#" class="soc">📸</a>
+        <a href="#" class="soc">👍</a>
+        <a href="#" class="soc">🐦</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Menu filter
+    function filterMenu(btn, cat) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Add to cart feedback
+    function addToCart(btn) {
+      btn.textContent = '✓';
+      btn.style.background = 'var(--gold)';
+      setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1500);
+    }
+
+    // Reservation submit
+    function handleReservation(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.textContent = '✓ Reservation Confirmed!';
+      btn.style.background = '#2ecc71';
+      setTimeout(() => { btn.textContent = 'Confirm Reservation'; btn.style.background = ''; e.target.reset(); }, 3000);
+    }
+  </script>
+</body>
+</html>
